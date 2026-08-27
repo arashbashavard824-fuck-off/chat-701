@@ -1,0 +1,5245 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>چت آنلاین</title>
+
+<meta name="description"
+      content="چت آنلاین برای ارسال پیام، عکس، فیلم، فایل و پیام صوتی">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,Arial,sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    color:#fff;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(80,110,255,.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(0,220,190,.12),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #07101d,
+            #0b1727 45%,
+            #07101d
+        );
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.chat-background{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.chat-background::before{
+    content:"";
+    position:absolute;
+    inset:-100px;
+    opacity:.16;
+
+    background-image:
+        radial-gradient(
+            circle at 20px 20px,
+            #8da8ff 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 60px 70px,
+            #55e6d0 1px,
+            transparent 2px
+        );
+
+    background-size:
+        100px 100px,
+        140px 140px;
+
+    transform:rotate(-5deg);
+}
+
+.chat-background::after{
+    content:"";
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    border-radius:50%;
+
+    background:rgba(60,100,255,.08);
+
+    filter:blur(80px);
+
+    top:-200px;
+    right:-150px;
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+.login-screen{
+    position:fixed;
+    inset:0;
+    z-index:20;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        radial-gradient(
+            circle at 30% 20%,
+            rgba(75,110,255,.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 70% 80%,
+            rgba(0,220,180,.12),
+            transparent 35%
+        ),
+        rgba(3,9,18,.94);
+
+    backdrop-filter:blur(15px);
+}
+
+.login-box{
+    width:100%;
+    max-width:420px;
+
+    padding:35px 28px;
+
+    border-radius:28px;
+
+    background:rgba(20,31,49,.72);
+
+    border:
+        1px solid
+        rgba(255,255,255,.10);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.06);
+
+    text-align:center;
+}
+
+.logo{
+    width:80px;
+    height:80px;
+
+    margin:0 auto 20px;
+
+    border-radius:24px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:38px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #526cff,
+            #d35252d8
+        );
+
+    box-shadow:
+        0 10px 35px
+        rgba(70,110,255,.35);
+}
+
+.login-box h1{
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.login-description{
+    color:#9caec5;
+
+    font-size:14px;
+
+    line-height:1.9;
+
+    margin-bottom:25px;
+}
+
+.name-input{
+    width:100%;
+    height:55px;
+
+    border:none;
+    outline:none;
+
+    border-radius:16px;
+
+    padding:0 18px;
+
+    color:#fff;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    font-size:15px;
+}
+
+.name-input:focus{
+    border-color:
+        rgba(90,120,255,.7);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(80,110,255,.10);
+}
+
+.enter-button{
+    width:100%;
+    height:55px;
+
+    margin-top:14px;
+
+    border:none;
+    border-radius:16px;
+
+    cursor:pointer;
+
+    color:#fff;
+
+    font-size:16px;
+    font-weight:bold;
+
+    background:
+        linear-gradient(
+            135deg,
+            #536dff,
+            #20cbb7
+        );
+
+    box-shadow:
+        0 10px 30px
+        rgba(60,110,255,.25);
+
+    transition:.2s;
+}
+
+.enter-button:hover{
+    filter:brightness(1.12);
+
+    box-shadow:
+        0 10px 35px
+        rgba(60,130,255,.40);
+}
+
+.enter-button:active{
+    transform:scale(.98);
+}
+
+.enter-button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.connection-status{
+    min-height:24px;
+
+    margin-top:15px;
+
+    font-size:13px;
+
+    color:#91a4bc;
+}
+
+
+/* =====================================================
+   APP
+===================================================== */
+
+.chat-app{
+    position:relative;
+    z-index:2;
+
+    width:100%;
+    height:100%;
+
+    display:none;
+
+    flex-direction:column;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.chat-header{
+    flex-shrink:0;
+
+    height:78px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+
+    background:
+        rgba(8,17,30,.82);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.07);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 8px 30px
+        rgba(0,0,0,.15);
+}
+
+.header-content{
+    text-align:center;
+}
+
+.room-name{
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.room-name:hover{
+    color:#6ee7dc;
+}
+
+.online-count{
+    margin-top:5px;
+
+    font-size:12px;
+
+    color:#8fa5be;
+}
+
+.online-dot{
+    display:inline-block;
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#35d69e;
+
+    box-shadow:
+        0 0 10px
+        #35d69e;
+
+    margin-left:5px;
+}
+
+.header-menu{
+    position:absolute;
+    left:15px;
+}
+
+.header-menu button{
+    width:40px;
+    height:40px;
+
+    border-radius:13px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    background:
+        rgba(255,255,255,.06);
+
+    color:#dbe6f5;
+
+    cursor:pointer;
+
+    font-size:18px;
+}
+
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+.messages{
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:
+        25px
+        16px
+        30px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    scroll-behavior:smooth;
+}
+
+.messages::-webkit-scrollbar{
+    width:7px;
+}
+
+.messages::-webkit-scrollbar-thumb{
+    background:
+        rgba(255,255,255,.10);
+
+    border-radius:20px;
+}
+
+.message-row{
+    display:flex;
+    width:100%;
+    position:relative;
+}
+
+.message-row.me{
+    justify-content:flex-start;
+}
+
+.message-row.other{
+    justify-content:flex-start;
+}
+
+.message{
+    position:relative;
+
+    max-width:
+        min(650px,85%);
+
+    padding:
+        11px
+        42px
+        11px
+        14px;
+
+    border-radius:18px;
+
+    background:
+        rgba(25,39,59,.86);
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+
+    box-shadow:
+        0 7px 20px
+        rgba(0,0,0,.12);
+
+    animation:
+        messageIn .2s ease;
+}
+
+.message-row.me .message{
+    background:
+        linear-gradient(
+            135deg,
+            rgba(58,81,150,.85),
+            rgba(26,76,86,.85)
+        );
+}
+
+@keyframes messageIn{
+
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.sender-name{
+    font-size:11px;
+
+    color:#8fa7c1;
+
+    margin-bottom:5px;
+
+    font-weight:bold;
+}
+
+.message-text{
+    font-size:14px;
+
+    line-height:1.8;
+
+    color:#f2f6fc;
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+}
+
+.message-time{
+    text-align:left;
+
+    font-size:9px;
+
+    color:#74879d;
+
+    margin-top:5px;
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+.message-menu-button{
+    position:absolute;
+
+    top:8px;
+    right:7px;
+
+    width:28px;
+    height:28px;
+
+    border:none;
+
+    border-radius:9px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    color:#b8c8da;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    opacity:.75;
+}
+
+.message-menu-button:hover{
+    background:
+        rgba(255,255,255,.12);
+
+    opacity:1;
+}
+
+.message-menu{
+    position:absolute;
+
+    top:40px;
+    right:7px;
+
+    z-index:30;
+
+    display:none;
+
+    min-width:155px;
+
+    padding:5px;
+
+    border-radius:13px;
+
+    background:#132238;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.4);
+}
+
+.message-menu.active{
+    display:block;
+}
+
+.message-action-button{
+    width:100%;
+    height:38px;
+
+    border:none;
+
+    border-radius:9px;
+
+    background:transparent;
+
+    color:#e5edf7;
+
+    cursor:pointer;
+
+    text-align:right;
+
+    padding:0 10px;
+
+    font-size:12px;
+}
+
+.message-action-button:hover{
+    background:
+        rgba(255,255,255,.08);
+}
+
+.delete-message-button{
+    color:#ff7e91;
+}
+
+.delete-message-button:hover{
+    background:
+        rgba(255,80,100,.10);
+}
+
+
+/* =====================================================
+   REPLY
+===================================================== */
+
+.reply-preview{
+    margin-bottom:9px;
+
+    padding:
+        7px
+        10px;
+
+    border-radius:10px;
+
+    background:
+        rgba(0,0,0,.20);
+
+    border-right:
+        3px solid
+        #55d7ca;
+
+    cursor:pointer;
+
+    overflow:hidden;
+}
+
+.reply-preview-name{
+    font-size:10px;
+
+    color:#6ee7dc;
+
+    margin-bottom:3px;
+
+    font-weight:bold;
+}
+
+.reply-preview-text{
+    font-size:10px;
+
+    color:#aab9c9;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+}
+
+.reply-bar{
+    display:none;
+
+    width:100%;
+
+    max-width:1000px;
+
+    margin:
+        0 auto
+        8px;
+
+    padding:
+        9px
+        10px;
+
+    border-radius:14px;
+
+    background:
+        rgba(24,40,60,.90);
+
+    border:
+        1px solid
+        rgba(255,255,255,.07);
+
+    border-right:
+        3px solid
+        #55d7ca;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.reply-bar.active{
+    display:flex;
+}
+
+.reply-bar-info{
+    flex:1;
+    min-width:0;
+}
+
+.reply-bar-title{
+    font-size:11px;
+
+    color:#60dfd2;
+
+    font-weight:bold;
+
+    margin-bottom:3px;
+}
+
+.reply-bar-text{
+    font-size:11px;
+
+    color:#a8b7c7;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+}
+
+.cancel-reply{
+    width:32px;
+    height:32px;
+
+    flex-shrink:0;
+
+    border:none;
+
+    border-radius:9px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    color:#dbe5f0;
+
+    cursor:pointer;
+
+    font-size:15px;
+}
+
+.message.highlight-message{
+    animation:
+        highlightReply 1.2s ease;
+}
+
+@keyframes highlightReply{
+
+    0%{
+        box-shadow:
+            0 0 0 3px
+            rgba(70,220,200,.55);
+    }
+
+    100%{
+        box-shadow:
+            0 7px 20px
+            rgba(0,0,0,.12);
+    }
+
+}
+
+
+/* =====================================================
+   MEDIA
+===================================================== */
+
+.file-message{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.media-preview{
+    max-width:100%;
+
+    border-radius:13px;
+
+    display:block;
+
+    cursor:pointer;
+
+    background:#000;
+
+    object-fit:contain;
+}
+
+.image-preview{
+    max-width:330px;
+    max-height:400px;
+}
+
+.video-preview{
+    width:360px;
+
+    max-width:100%;
+
+    max-height:400px;
+}
+
+.file-box{
+    min-width:240px;
+    max-width:350px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:14px;
+
+    background:
+        rgba(0,0,0,.18);
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+}
+
+.file-icon{
+    width:42px;
+    height:42px;
+
+    flex-shrink:0;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:
+        rgba(255,255,255,.08);
+
+    font-size:20px;
+}
+
+.file-info{
+    min-width:0;
+    flex:1;
+}
+
+.file-name{
+    font-size:12px;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+}
+
+.file-size{
+    margin-top:4px;
+
+    font-size:10px;
+
+    color:#8498af;
+}
+
+.download-button{
+    border:none;
+
+    cursor:pointer;
+
+    width:38px;
+    height:38px;
+
+    border-radius:11px;
+
+    color:#fff;
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+.download-button:hover{
+    background:
+        rgba(255,255,255,.15);
+}
+
+.audio-message{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    min-width:240px;
+}
+
+.audio-message audio{
+    width:100%;
+    height:38px;
+}
+
+
+/* =====================================================
+   COMPOSER
+===================================================== */
+
+.composer-area{
+    flex-shrink:0;
+
+    padding:
+        10px
+        12px
+        14px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(5,13,24,.98),
+            rgba(5,13,24,.88)
+        );
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.07);
+
+    backdrop-filter:blur(20px);
+}
+
+.composer{
+    width:100%;
+
+    max-width:1000px;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:8px;
+}
+
+.tool-button{
+    width:47px;
+    height:47px;
+
+    flex-shrink:0;
+
+    border:none;
+
+    border-radius:15px;
+
+    color:#d9e7f7;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    transition:.2s;
+}
+
+.tool-button:hover{
+    background:
+        rgba(255,255,255,.12);
+}
+
+.tool-button.recording{
+    background:#b93250;
+
+    box-shadow:
+        0 0 20px
+        rgba(220,50,80,.3);
+
+    animation:
+        pulseRecord 1s infinite;
+}
+
+@keyframes pulseRecord{
+
+    50%{
+        box-shadow:
+            0 0 30px
+            rgba(220,50,80,.55);
+    }
+
+}
+
+.text-wrapper{
+    flex:1;
+
+    min-height:47px;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    border-radius:17px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+
+    overflow:hidden;
+}
+
+.message-input{
+    width:100%;
+
+    min-height:47px;
+
+    max-height:130px;
+
+    resize:none;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    color:#fff;
+
+    padding:
+        13px
+        15px;
+
+    font-size:14px;
+
+    line-height:1.7;
+}
+
+.message-input::placeholder{
+    color:#74869b;
+}
+
+.send-button{
+    width:47px;
+    height:47px;
+
+    flex-shrink:0;
+
+    border:none;
+
+    border-radius:15px;
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #536dff,
+            #20cbb7
+        );
+
+    cursor:pointer;
+
+    font-size:19px;
+}
+
+#fileInput{
+    display:none;
+}
+
+
+/* =====================================================
+   FILE PREVIEW
+===================================================== */
+
+.file-preview-panel{
+    display:none;
+
+    width:100%;
+
+    max-width:1000px;
+
+    margin:
+        0 auto
+        10px;
+
+    padding:10px;
+
+    border-radius:16px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+}
+
+.file-preview-content{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.preview-thumbnail{
+    width:55px;
+    height:55px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    background:#000;
+}
+
+.preview-info{
+    flex:1;
+    min-width:0;
+}
+
+.preview-name{
+    font-size:12px;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+}
+
+.preview-type{
+    color:#8194aa;
+
+    font-size:10px;
+
+    margin-top:4px;
+}
+
+.cancel-file{
+    width:35px;
+    height:35px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    color:#fff;
+
+    background:
+        rgba(255,255,255,.07);
+}
+
+
+/* =====================================================
+   VIEWER
+===================================================== */
+
+.media-viewer{
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:25px;
+
+    background:
+        rgba(0,0,0,.88);
+
+    backdrop-filter:blur(12px);
+}
+
+.media-viewer.active{
+    display:flex;
+}
+
+.viewer-content{
+    position:relative;
+
+    max-width:95vw;
+
+    max-height:90vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.viewer-content img,
+.viewer-content video{
+    max-width:90vw;
+
+    max-height:85vh;
+
+    border-radius:15px;
+
+    box-shadow:
+        0 20px 70px
+        rgba(0,0,0,.6);
+}
+
+.close-viewer{
+    position:fixed;
+
+    top:18px;
+    left:18px;
+
+    width:45px;
+    height:45px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:
+        rgba(255,255,255,.10);
+
+    color:#fff;
+
+    font-size:22px;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+.room-modal,
+.user-modal{
+    position:fixed;
+
+    inset:0;
+
+    z-index:80;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(0,0,0,.55);
+
+    backdrop-filter:blur(8px);
+}
+
+.room-modal.active,
+.user-modal.active{
+    display:flex;
+}
+
+.room-box,
+.user-box{
+    width:100%;
+
+    max-width:400px;
+
+    padding:25px;
+
+    border-radius:23px;
+
+    background:#101d2d;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.5);
+}
+
+.room-box h2,
+.user-box h2{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.room-box input,
+.user-box input{
+    width:100%;
+
+    height:48px;
+
+    padding:0 14px;
+
+    border:none;
+    outline:none;
+
+    border-radius:13px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    color:#fff;
+
+    border:
+        1px solid
+        rgba(255,255,255,.07);
+}
+
+.room-actions,
+.user-actions{
+    display:flex;
+
+    gap:8px;
+
+    margin-top:12px;
+}
+
+.room-actions button,
+.user-actions button{
+    flex:1;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:13px;
+
+    cursor:pointer;
+
+    color:#fff;
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+.room-actions .save-room,
+.user-actions .save-user{
+    background:
+        linear-gradient(
+            135deg,
+            #536dff,
+            #20cbb7
+        );
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    .chat-header{
+        height:70px;
+    }
+
+    .messages{
+        padding:
+            18px
+            10px
+            20px;
+    }
+
+    .message{
+        max-width:90%;
+    }
+
+    .composer-area{
+        padding:
+            8px
+            8px
+            10px;
+    }
+
+    .tool-button,
+    .send-button{
+        width:44px;
+        height:44px;
+    }
+
+    .text-wrapper{
+        min-height:44px;
+    }
+
+    .message-input{
+        min-height:44px;
+    }
+
+    .image-preview{
+        max-width:260px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-background"></div>
+
+
+<!-- =====================================================
+     LOGIN
+===================================================== -->
+
+<section
+    class="login-screen"
+    id="loginScreen"
+>
+
+    <div class="login-box">
+
+        <div class="logo">
+            💬
+        </div>
+
+        <h1>
+            سیک کن داخل
+        </h1>
+
+        <div class="login-description">
+
+            اسم مسخره ات رو بزن و وارد گفت و گو شو
+
+            <br>
+
+            عشق باشه... صفا باشه... 701 باشه!
+
+        </div>
+
+        <input
+            id="nameInput"
+            class="name-input"
+            type="text"
+            maxlength="30"
+            autocomplete="nickname"
+            placeholder="اسمتو بنویس..."
+        >
+
+        <button
+            id="enterButton"
+            class="enter-button"
+        >
+            ورود به چت
+        </button>
+
+        <div
+            id="connectionStatus"
+            class="connection-status"
+        >
+            در انتظار اتصال...
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     APP
+===================================================== -->
+
+<main
+    class="chat-app"
+    id="chatApp"
+>
+
+<header class="chat-header">
+
+    <div class="header-content">
+
+        <div
+            class="room-name"
+            id="roomName"
+        >
+            اتاق گفت‌وگوی عمومی
+        </div>
+
+        <div class="online-count">
+
+            <span class="online-dot"></span>
+
+            <span id="onlineCount">
+                0 نفر آنلاین
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="header-menu">
+
+        <button
+            id="userButton"
+            title="تغییر نام"
+        >
+            👤
+        </button>
+
+    </div>
+
+</header>
+
+
+<section
+    class="messages"
+    id="messages"
+></section>
+
+
+<div
+    class="file-preview-panel"
+    id="filePreviewPanel"
+>
+
+    <div class="file-preview-content">
+
+        <img
+            id="previewThumbnail"
+            class="preview-thumbnail"
+            src=""
+            alt=""
+        >
+
+        <div class="preview-info">
+
+            <div
+                id="previewName"
+                class="preview-name"
+            ></div>
+
+            <div
+                id="previewType"
+                class="preview-type"
+            ></div>
+
+        </div>
+
+        <button
+            class="cancel-file"
+            id="cancelFile"
+        >
+            ✕
+        </button>
+
+    </div>
+
+</div>
+
+
+<footer class="composer-area">
+
+    <div
+        class="reply-bar"
+        id="replyBar"
+    >
+
+        <div class="reply-bar-info">
+
+            <div
+                class="reply-bar-title"
+                id="replyBarTitle"
+            >
+                ریپلای
+            </div>
+
+            <div
+                class="reply-bar-text"
+                id="replyBarText"
+            >
+                پیام
+            </div>
+
+        </div>
+
+        <button
+            class="cancel-reply"
+            id="cancelReply"
+        >
+            ✕
+        </button>
+
+    </div>
+
+
+    <div class="composer">
+
+        <button
+            class="tool-button"
+            id="fileButton"
+            title="ارسال فایل"
+        >
+            📎
+        </button>
+
+        <input
+            type="file"
+            id="fileInput"
+        >
+
+        <button
+            class="tool-button"
+            id="recordButton"
+            title="ضبط پیام صوتی"
+        >
+            🎙️
+        </button>
+
+        <div class="text-wrapper">
+
+            <textarea
+                id="messageInput"
+                class="message-input"
+                rows="1"
+                maxlength="5000"
+                placeholder="پیام خود را بنویسید..."
+            ></textarea>
+
+        </div>
+
+        <button
+            class="send-button"
+            id="sendButton"
+            title="ارسال"
+        >
+            ➤
+        </button>
+
+    </div>
+
+</footer>
+
+</main>
+
+
+<!-- =====================================================
+     VIEWER
+===================================================== -->
+
+<div
+    class="media-viewer"
+    id="mediaViewer"
+>
+
+    <button
+        class="close-viewer"
+        id="closeViewer"
+    >
+        ✕
+    </button>
+
+    <div
+        class="viewer-content"
+        id="viewerContent"
+    ></div>
+
+</div>
+
+
+<!-- =====================================================
+     ROOM MODAL
+===================================================== -->
+
+<div
+    class="room-modal"
+    id="roomModal"
+>
+
+    <div class="room-box">
+
+        <h2>
+            تغییر نام اتاق
+        </h2>
+
+        <input
+            id="roomNameInput"
+            type="text"
+            maxlength="50"
+            placeholder="نام جدید اتاق"
+        >
+
+        <div class="room-actions">
+
+            <button id="closeRoomModal">
+                لغو
+            </button>
+
+            <button
+                id="saveRoomName"
+                class="save-room"
+            >
+                ذخیره
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     USER MODAL
+===================================================== -->
+
+<div
+    class="user-modal"
+    id="userModal"
+>
+
+    <div class="user-box">
+
+        <h2>
+            تغییر نام
+        </h2>
+
+        <input
+            id="userNameInput"
+            type="text"
+            maxlength="30"
+            placeholder="نام جدید"
+        >
+
+        <div class="user-actions">
+
+            <button id="closeUserModal">
+                لغو
+            </button>
+
+            <button
+                id="saveUserName"
+                class="save-user"
+            >
+                ذخیره
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   SERVER
+===================================================== */
+
+const SERVER_URL =
+    "https://chat-701.arashbashavard824.workers.dev";
+
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const POLL_INTERVAL = 4000;
+
+const ONLINE_INTERVAL = 60000;
+
+
+/*
+   محدودیت فایل مطابق Worker.
+
+   این محدودیت در HTML فقط برای جلوگیری
+   از ارسال فایل غیرقابل ذخیره است.
+
+   Worker همچنان محدودیت اصلی را بررسی می‌کند.
+*/
+
+const MAX_FILE_BYTES =
+    1400000;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const loginScreen =
+    document.getElementById("loginScreen");
+
+const chatApp =
+    document.getElementById("chatApp");
+
+const nameInput =
+    document.getElementById("nameInput");
+
+const enterButton =
+    document.getElementById("enterButton");
+
+const connectionStatus =
+    document.getElementById("connectionStatus");
+
+const messages =
+    document.getElementById("messages");
+
+const messageInput =
+    document.getElementById("messageInput");
+
+const sendButton =
+    document.getElementById("sendButton");
+
+const fileButton =
+    document.getElementById("fileButton");
+
+const fileInput =
+    document.getElementById("fileInput");
+
+const recordButton =
+    document.getElementById("recordButton");
+
+const onlineCount =
+    document.getElementById("onlineCount");
+
+const roomName =
+    document.getElementById("roomName");
+
+const mediaViewer =
+    document.getElementById("mediaViewer");
+
+const viewerContent =
+    document.getElementById("viewerContent");
+
+const closeViewer =
+    document.getElementById("closeViewer");
+
+const filePreviewPanel =
+    document.getElementById("filePreviewPanel");
+
+const previewThumbnail =
+    document.getElementById("previewThumbnail");
+
+const previewName =
+    document.getElementById("previewName");
+
+const previewType =
+    document.getElementById("previewType");
+
+const cancelFile =
+    document.getElementById("cancelFile");
+
+const roomModal =
+    document.getElementById("roomModal");
+
+const roomNameInput =
+    document.getElementById("roomNameInput");
+
+const closeRoomModal =
+    document.getElementById("closeRoomModal");
+
+const saveRoomName =
+    document.getElementById("saveRoomName");
+
+const userButton =
+    document.getElementById("userButton");
+
+const userModal =
+    document.getElementById("userModal");
+
+const userNameInput =
+    document.getElementById("userNameInput");
+
+const closeUserModal =
+    document.getElementById("closeUserModal");
+
+const saveUserName =
+    document.getElementById("saveUserName");
+
+const replyBar =
+    document.getElementById("replyBar");
+
+const replyBarTitle =
+    document.getElementById("replyBarTitle");
+
+const replyBarText =
+    document.getElementById("replyBarText");
+
+const cancelReply =
+    document.getElementById("cancelReply");
+
+
+/* =====================================================
+   USER
+===================================================== */
+
+let currentUserName = "";
+
+let currentUserId = "";
+
+let selectedFile = null;
+
+let currentReply = null;
+
+let mediaRecorder = null;
+
+let audioChunks = [];
+
+let isRecording = false;
+
+let pollTimer = null;
+
+let onlineTimer = null;
+
+let knownMessageIds =
+    new Set();
+
+
+/* =====================================================
+   USER ID
+===================================================== */
+
+function createUserId(){
+
+    if(
+        window.crypto &&
+        crypto.randomUUID
+    ){
+        return crypto.randomUUID();
+    }
+
+    return (
+        Date.now().toString(36)
+        +
+        "-"
+        +
+        Math.random()
+            .toString(36)
+            .slice(2)
+    );
+}
+
+
+/* =====================================================
+   MESSAGE ID
+===================================================== */
+
+function createMessageId(){
+
+    return (
+        Date.now().toString(36)
+        +
+        "-"
+        +
+        Math.random()
+            .toString(36)
+            .substring(2,10)
+    );
+}
+
+
+/* =====================================================
+   SAVED USER
+===================================================== */
+
+const savedName =
+    localStorage.getItem(
+        "chat_user_name"
+    );
+
+if(savedName){
+
+    nameInput.value =
+        savedName;
+
+}
+
+
+const savedUserId =
+    localStorage.getItem(
+        "chat_user_id"
+    );
+
+if(savedUserId){
+
+    currentUserId =
+        savedUserId;
+
+}
+
+
+/* =====================================================
+   SERVER REQUEST
+===================================================== */
+
+async function apiRequest(
+    path,
+    options = {}
+){
+
+    const response =
+        await fetch(
+            SERVER_URL + path,
+            {
+                ...options,
+
+                headers:{
+                    "Content-Type":
+                        "application/json",
+
+                    ...(options.headers || {})
+                }
+            }
+        );
+
+
+    let data = null;
+
+
+    try{
+
+        data =
+            await response.json();
+
+    }
+    catch{
+
+        data = {
+            success:false,
+            error:"پاسخ سرور معتبر نیست."
+        };
+
+    }
+
+
+    if(!response.ok){
+
+        const error =
+            new Error(
+                data?.error ||
+                "خطای سرور"
+            );
+
+        error.status =
+            response.status;
+
+        error.data =
+            data;
+
+        throw error;
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =====================================================
+   HEALTH CHECK
+===================================================== */
+
+async function checkServer(){
+
+    const response =
+        await fetch(
+            SERVER_URL +
+            "/api/health",
+            {
+                method:"GET"
+            }
+        );
+
+
+    if(!response.ok){
+
+        throw new Error(
+            "سرور پاسخ مناسبی نداد."
+        );
+
+    }
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !data.success ||
+        !data.database
+    ){
+
+        throw new Error(
+            "اتصال D1 برقرار نیست."
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+enterButton.addEventListener(
+    "click",
+    enterChat
+);
+
+
+nameInput.addEventListener(
+    "keydown",
+    function(e){
+
+        if(e.key === "Enter"){
+
+            enterChat();
+
+        }
+
+    }
+);
+
+
+async function enterChat(){
+
+    const name =
+        nameInput.value.trim();
+
+
+    if(!name){
+
+        connectionStatus.textContent =
+            "لطفاً ابتدا نام خود را وارد کنید.";
+
+        connectionStatus.style.color =
+            "#ff8197";
+
+        return;
+
+    }
+
+
+    if(name.length < 2){
+
+        connectionStatus.textContent =
+            "نام باید حداقل ۲ حرف داشته باشد.";
+
+        connectionStatus.style.color =
+            "#ff8197";
+
+        return;
+
+    }
+
+
+    currentUserName =
+        name;
+
+
+    if(!currentUserId){
+
+        currentUserId =
+            createUserId();
+
+        localStorage.setItem(
+            "chat_user_id",
+            currentUserId
+        );
+
+    }
+
+
+    localStorage.setItem(
+        "chat_user_name",
+        currentUserName
+    );
+
+
+    enterButton.disabled =
+        true;
+
+
+    connectionStatus.textContent =
+        "در حال اتصال به Cloudflare...";
+
+    connectionStatus.style.color =
+        "#91a4bc";
+
+
+    try{
+
+        await checkServer();
+
+
+        connectionStatus.textContent =
+            "اتصال به سرور موفق بود...";
+
+        connectionStatus.style.color =
+            "#46d9a5";
+
+
+        await loadRoomName();
+
+        await registerOnline();
+
+        await loadMessages();
+
+
+        loginScreen.style.display =
+            "none";
+
+        chatApp.style.display =
+            "flex";
+
+
+        startPolling();
+
+        startOnlineHeartbeat();
+
+
+        messageInput.focus();
+
+
+    }
+    catch(error){
+
+        console.error(error);
+
+
+        connectionStatus.textContent =
+            "اتصال به سرور برقرار نشد.";
+
+        connectionStatus.style.color =
+            "#ff8197";
+
+
+        alert(
+            "اتصال به سرور یا D1 برقرار نشد.\n\n" +
+            (
+                error.message ||
+                "خطای نامشخص"
+            )
+        );
+
+    }
+    finally{
+
+        enterButton.disabled =
+            false;
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD ROOM
+===================================================== */
+
+async function loadRoomName(){
+
+    try{
+
+        const data =
+            await apiRequest(
+                "/api/room"
+            );
+
+
+        if(
+            data.success &&
+            data.roomName
+        ){
+
+            roomName.textContent =
+                data.roomName;
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            "ROOM ERROR",
+            error
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   ONLINE
+===================================================== */
+
+async function registerOnline(){
+
+    try{
+
+        const data =
+            await apiRequest(
+                "/api/online",
+                {
+                    method:"POST",
+
+                    body:
+                        JSON.stringify({
+
+                            userId:
+                                currentUserId,
+
+                            userName:
+                                currentUserName
+
+                        })
+                }
+            );
+
+
+        if(
+            data.success
+        ){
+
+            onlineCount.textContent =
+                `${data.online} نفر آنلاین`;
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            "ONLINE ERROR",
+            error
+        );
+
+    }
+
+}
+
+
+function startOnlineHeartbeat(){
+
+    if(onlineTimer){
+
+        clearInterval(
+            onlineTimer
+        );
+
+    }
+
+
+    onlineTimer =
+        setInterval(
+            registerOnline,
+            ONLINE_INTERVAL
+        );
+
+}
+
+
+/* =====================================================
+   LOAD MESSAGES
+===================================================== */
+
+async function loadMessages(){
+
+    try{
+
+        const data =
+            await apiRequest(
+                "/api/messages"
+            );
+
+
+        if(
+            !data.success
+        ){
+
+            return;
+
+        }
+
+
+        const serverMessages =
+            Array.isArray(
+                data.messages
+            )
+            ?
+            data.messages
+            :
+            [];
+
+
+        /*
+           پیام‌هایی که سرور حذف کرده
+           از صفحه فعلی هم حذف شوند.
+        */
+
+        const serverIds =
+            new Set(
+                serverMessages.map(
+                    message =>
+                    String(
+                        message.id
+                    )
+                )
+            );
+
+
+        document
+            .querySelectorAll(
+                ".message-row[data-message-id]"
+            )
+            .forEach(
+                row => {
+
+                    const id =
+                        row.dataset.messageId;
+
+
+                    if(
+                        id ===
+                        "welcome-message"
+                    ){
+
+                        return;
+
+                    }
+
+
+                    if(
+                        !serverIds.has(id)
+                    ){
+
+                        row.remove();
+
+                        knownMessageIds.delete(
+                            id
+                        );
+
+                    }
+
+                }
+            );
+
+
+        /*
+           پیام‌های سرور را اضافه کن.
+        */
+
+        for(
+            const serverMessage
+            of serverMessages
+        ){
+
+            const normalized =
+                normalizeServerMessage(
+                    serverMessage
+                );
+
+
+            if(
+                !normalized.messageId
+            ){
+
+                continue;
+
+            }
+
+
+            if(
+                knownMessageIds.has(
+                    normalized.messageId
+                )
+            ){
+
+                continue;
+
+            }
+
+
+            renderServerMessage(
+                normalized
+            );
+
+        }
+
+
+        if(
+            serverMessages.length
+        ){
+
+            knownMessageIds =
+                new Set(
+                    serverMessages.map(
+                        m =>
+                        String(
+                            m.id
+                        )
+                    )
+                );
+
+        }
+
+
+        scrollMessages(false);
+
+    }
+    catch(error){
+
+        console.error(
+            "LOAD MESSAGES ERROR",
+            error
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   NORMALIZE SERVER MESSAGE
+===================================================== */
+
+function normalizeServerMessage(
+    message
+){
+
+    return {
+
+        messageId:
+            String(
+                message.id
+                ||
+                ""
+            ),
+
+        senderId:
+            String(
+                message.sender_id
+                ||
+                ""
+            ),
+
+        senderName:
+            message.sender_name
+            ||
+            "کاربر",
+
+        type:
+            message.type
+            ||
+            "text",
+
+        text:
+            message.text
+            ||
+            "",
+
+        fileName:
+            message.file_name
+            ||
+            "",
+
+        fileSize:
+            Number(
+                message.file_size
+                ||
+                0
+            ),
+
+        mimeType:
+            message.mime_type
+            ||
+            "",
+
+        fileData:
+            message.file_data
+            ||
+            null,
+
+        createdAt:
+            Number(
+                message.created_at
+                ||
+                Date.now()
+            ),
+
+        replyTo:
+            message.reply_to_id
+            ?
+            {
+
+                messageId:
+                    String(
+                        message.reply_to_id
+                    ),
+
+                senderId:
+                    message.reply_to_sender_id
+                    ||
+                    "",
+
+                senderName:
+                    message.reply_to_sender_name
+                    ||
+                    "",
+
+                type:
+                    message.reply_to_type
+                    ||
+                    "text",
+
+                preview:
+                    message.reply_to_preview
+                    ||
+                    ""
+
+            }
+            :
+            null
+
+    };
+
+}
+
+
+/* =====================================================
+   RENDER SERVER MESSAGE
+===================================================== */
+
+function renderServerMessage(
+    data
+){
+
+    if(
+        knownMessageIds.has(
+            data.messageId
+        )
+    ){
+
+        return;
+
+    }
+
+
+    knownMessageIds.add(
+        data.messageId
+    );
+
+
+    const mine =
+        data.senderId ===
+        currentUserId;
+
+
+    const container =
+        createMessageContainer(
+            data,
+            mine
+        );
+
+
+    if(
+        data.type === "text"
+    ){
+
+        const text =
+            document.createElement(
+                "div"
+            );
+
+        text.className =
+            "message-text";
+
+        text.textContent =
+            data.text;
+
+
+        container.message.appendChild(
+            text
+        );
+
+    }
+
+    else{
+
+        renderServerFile(
+            container,
+            data
+        );
+
+    }
+
+
+    const time =
+        document.createElement(
+            "div"
+        );
+
+    time.className =
+        "message-time";
+
+    time.textContent =
+        formatMessageTime(
+            data.createdAt
+        );
+
+
+    container.message.appendChild(
+        time
+    );
+
+
+    messages.appendChild(
+        container.row
+    );
+
+}
+
+
+/* =====================================================
+   SERVER FILE
+===================================================== */
+
+function renderServerFile(
+    container,
+    data
+){
+
+    if(
+        !data.fileData
+    ){
+
+        const text =
+            document.createElement(
+                "div"
+            );
+
+        text.className =
+            "message-text";
+
+        text.textContent =
+            "⚠️ اطلاعات فایل در سرور موجود نیست.";
+
+        container.message.appendChild(
+            text
+        );
+
+        return;
+
+    }
+
+
+    const url =
+        makeDataUrl(
+            data.fileData,
+            data.mimeType
+        );
+
+
+    if(
+        data.type === "image"
+    ){
+
+        addServerImage(
+            container,
+            data,
+            url
+        );
+
+        return;
+
+    }
+
+
+    if(
+        data.type === "video"
+    ){
+
+        addServerVideo(
+            container,
+            data,
+            url
+        );
+
+        return;
+
+    }
+
+
+    if(
+        data.type === "audio"
+    ){
+
+        addServerAudio(
+            container,
+            data,
+            url
+        );
+
+        return;
+
+    }
+
+
+    addServerGenericFile(
+        container,
+        data,
+        url
+    );
+
+}
+
+
+/* =====================================================
+   SERVER IMAGE
+===================================================== */
+
+function addServerImage(
+    container,
+    data,
+    url
+){
+
+    const image =
+        document.createElement(
+            "img"
+        );
+
+    image.className =
+        "media-preview image-preview";
+
+    image.src =
+        url;
+
+    image.alt =
+        data.fileName ||
+        "تصویر";
+
+
+    image.addEventListener(
+        "click",
+        function(){
+
+            openImage(
+                url
+            );
+
+        }
+    );
+
+
+    container.message.appendChild(
+        image
+    );
+
+}
+
+
+/* =====================================================
+   SERVER VIDEO
+===================================================== */
+
+function addServerVideo(
+    container,
+    data,
+    url
+){
+
+    const video =
+        document.createElement(
+            "video"
+        );
+
+    video.className =
+        "media-preview video-preview";
+
+    video.src =
+        url;
+
+    video.controls =
+        true;
+
+    video.playsInline =
+        true;
+
+    video.preload =
+        "metadata";
+
+
+    video.addEventListener(
+        "dblclick",
+        function(){
+
+            openVideo(
+                url
+            );
+
+        }
+    );
+
+
+    container.message.appendChild(
+        video
+    );
+
+}
+
+
+/* =====================================================
+   SERVER AUDIO
+===================================================== */
+
+function addServerAudio(
+    container,
+    data,
+    url
+){
+
+    const audioBox =
+        document.createElement(
+            "div"
+        );
+
+    audioBox.className =
+        "audio-message";
+
+
+    const audio =
+        document.createElement(
+            "audio"
+        );
+
+    audio.controls =
+        true;
+
+    audio.src =
+        url;
+
+
+    audioBox.appendChild(
+        audio
+    );
+
+
+    container.message.appendChild(
+        audioBox
+    );
+
+}
+
+
+/* =====================================================
+   SERVER GENERIC FILE
+===================================================== */
+
+function addServerGenericFile(
+    container,
+    data,
+    url
+){
+
+    const fileBox =
+        document.createElement(
+            "div"
+        );
+
+    fileBox.className =
+        "file-box";
+
+
+    const icon =
+        document.createElement(
+            "div"
+        );
+
+    icon.className =
+        "file-icon";
+
+    icon.textContent =
+        "📄";
+
+
+    const info =
+        document.createElement(
+            "div"
+        );
+
+    info.className =
+        "file-info";
+
+
+    const name =
+        document.createElement(
+            "div"
+        );
+
+    name.className =
+        "file-name";
+
+    name.textContent =
+        data.fileName ||
+        "فایل";
+
+
+    const size =
+        document.createElement(
+            "div"
+        );
+
+    size.className =
+        "file-size";
+
+    size.textContent =
+        formatFileSize(
+            data.fileSize
+        );
+
+
+    info.appendChild(name);
+
+    info.appendChild(size);
+
+
+    const download =
+        document.createElement(
+            "button"
+        );
+
+    download.className =
+        "download-button";
+
+    download.textContent =
+        "⬇";
+
+    download.title =
+        "دانلود";
+
+
+    download.addEventListener(
+        "click",
+        function(){
+
+            downloadFile(
+                url,
+                data.fileName ||
+                "file"
+            );
+
+        }
+    );
+
+
+    fileBox.appendChild(icon);
+
+    fileBox.appendChild(info);
+
+    fileBox.appendChild(download);
+
+
+    container.message.appendChild(
+        fileBox
+    );
+
+}
+
+
+/* =====================================================
+   DATA URL
+===================================================== */
+
+function makeDataUrl(
+    fileData,
+    mimeType
+){
+
+    if(
+        !fileData
+    ){
+
+        return "";
+
+    }
+
+
+    if(
+        fileData.startsWith(
+            "data:"
+        )
+    ){
+
+        return fileData;
+
+    }
+
+
+    return (
+        "data:"
+        +
+        (
+            mimeType ||
+            "application/octet-stream"
+        )
+        +
+        ";base64,"
+        +
+        fileData
+    );
+
+}
+
+
+/* =====================================================
+   POLLING
+===================================================== */
+
+function startPolling(){
+
+    if(pollTimer){
+
+        clearInterval(
+            pollTimer
+        );
+
+    }
+
+
+    pollTimer =
+        setInterval(
+            async function(){
+
+                await loadMessages();
+
+                await registerOnline();
+
+            },
+            POLL_INTERVAL
+        );
+
+}
+
+
+/* =====================================================
+   SEND TEXT
+===================================================== */
+
+messageInput.addEventListener(
+    "keydown",
+    function(e){
+
+        if(
+            e.key === "Enter"
+            &&
+            !e.shiftKey
+        ){
+
+            e.preventDefault();
+
+            sendTextMessage();
+
+        }
+
+    }
+);
+
+
+sendButton.addEventListener(
+    "click",
+    function(){
+
+        if(selectedFile){
+
+            sendSelectedFile();
+
+        }
+        else{
+
+            sendTextMessage();
+
+        }
+
+    }
+);
+
+
+async function sendTextMessage(){
+
+    const text =
+        messageInput.value.trim();
+
+
+    if(!text){
+
+        return;
+
+    }
+
+
+    const data = {
+
+        messageId:
+            createMessageId(),
+
+        senderId:
+            currentUserId,
+
+        senderName:
+            currentUserName,
+
+        type:
+            "text",
+
+        text:
+            text,
+
+        replyTo:
+            currentReply
+
+    };
+
+
+    sendButton.disabled =
+        true;
+
+
+    try{
+
+        const result =
+            await apiRequest(
+                "/api/messages",
+                {
+
+                    method:"POST",
+
+                    body:
+                        JSON.stringify(
+                            data
+                        )
+
+                }
+            );
+
+
+        if(
+            result.success
+        ){
+
+            messageInput.value =
+                "";
+
+            resizeTextarea();
+
+            cancelReplyMode();
+
+            await loadMessages();
+
+            scrollMessages();
+
+        }
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        showServerError(
+            error
+        );
+
+    }
+    finally{
+
+        sendButton.disabled =
+            false;
+
+        messageInput.focus();
+
+    }
+
+}
+
+
+/* =====================================================
+   FILE BUTTON
+===================================================== */
+
+fileButton.addEventListener(
+    "click",
+    function(){
+
+        fileInput.click();
+
+    }
+);
+
+
+fileInput.addEventListener(
+    "change",
+    function(){
+
+        const file =
+            fileInput.files[0];
+
+
+        if(!file){
+
+            return;
+
+        }
+
+
+        if(
+            file.size >
+            MAX_FILE_BYTES
+        ){
+
+            alert(
+                "این فایل برای ذخیره روی سرور بیش از حد مجاز است.\n\n" +
+                "حداکثر حجم فایل: " +
+                formatFileSize(
+                    MAX_FILE_BYTES
+                )
+            );
+
+
+            fileInput.value =
+                "";
+
+            selectedFile =
+                null;
+
+            return;
+
+        }
+
+
+        selectedFile =
+            file;
+
+
+        showFilePreview(
+            file
+        );
+
+    }
+);
+
+
+/* =====================================================
+   FILE PREVIEW
+===================================================== */
+
+function showFilePreview(
+    file
+){
+
+    filePreviewPanel.style.display =
+        "block";
+
+
+    previewName.textContent =
+        file.name;
+
+
+    previewType.textContent =
+        getFileType(file)
+        +
+        " • "
+        +
+        formatFileSize(
+            file.size
+        );
+
+
+    if(
+        file.type.startsWith(
+            "image/"
+        )
+    ){
+
+        const url =
+            URL.createObjectURL(
+                file
+            );
+
+        previewThumbnail.src =
+            url;
+
+        previewThumbnail.style.display =
+            "block";
+
+    }
+    else{
+
+        previewThumbnail.removeAttribute(
+            "src"
+        );
+
+        previewThumbnail.style.display =
+            "none";
+
+    }
+
+}
+
+
+cancelFile.addEventListener(
+    "click",
+    cancelSelectedFile
+);
+
+
+function cancelSelectedFile(){
+
+    selectedFile =
+        null;
+
+    fileInput.value =
+        "";
+
+    previewThumbnail.removeAttribute(
+        "src"
+    );
+
+    filePreviewPanel.style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   FILE TO BASE64
+===================================================== */
+
+function fileToBase64(
+    file
+){
+
+    return new Promise(
+        function(resolve,reject){
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function(){
+
+                    const result =
+                        reader.result;
+
+
+                    const base64 =
+                        String(
+                            result
+                        ).split(
+                            ","
+                        )[1];
+
+
+                    resolve(
+                        base64
+                    );
+
+                };
+
+
+            reader.onerror =
+                function(){
+
+                    reject(
+                        new Error(
+                            "خواندن فایل انجام نشد."
+                        )
+                    );
+
+                };
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   SEND FILE
+===================================================== */
+
+async function sendSelectedFile(){
+
+    if(!selectedFile){
+
+        return;
+
+    }
+
+
+    const file =
+        selectedFile;
+
+
+    if(
+        file.size >
+        MAX_FILE_BYTES
+    ){
+
+        alert(
+            "حجم فایل بیش از حد مجاز است."
+        );
+
+        return;
+
+    }
+
+
+    sendButton.disabled =
+        true;
+
+    fileButton.disabled =
+        true;
+
+
+    try{
+
+        connectionStatus.textContent =
+            "در حال آماده‌سازی فایل...";
+
+
+        const base64 =
+            await fileToBase64(
+                file
+            );
+
+
+        const type =
+            getMessageType(
+                file
+            );
+
+
+        const data = {
+
+            messageId:
+                createMessageId(),
+
+            senderId:
+                currentUserId,
+
+            senderName:
+                currentUserName,
+
+            type:
+                type,
+
+            fileName:
+                file.name,
+
+            fileSize:
+                file.size,
+
+            mimeType:
+                file.type ||
+                "application/octet-stream",
+
+            fileData:
+                base64,
+
+            replyTo:
+                currentReply
+
+        };
+
+
+        connectionStatus.textContent =
+            "در حال ارسال فایل به سرور...";
+
+
+        const result =
+            await apiRequest(
+                "/api/messages",
+                {
+
+                    method:"POST",
+
+                    body:
+                        JSON.stringify(
+                            data
+                        )
+
+                }
+            );
+
+
+        if(
+            result.success
+        ){
+
+            cancelSelectedFile();
+
+            cancelReplyMode();
+
+            await loadMessages();
+
+            scrollMessages();
+
+        }
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        showServerError(
+            error
+        );
+
+    }
+    finally{
+
+        sendButton.disabled =
+            false;
+
+        fileButton.disabled =
+            false;
+
+        connectionStatus.textContent =
+            "اتصال به سرور برقرار است.";
+
+    }
+
+}
+
+
+/* =====================================================
+   SERVER ERROR
+===================================================== */
+
+function showServerError(
+    error
+){
+
+    if(
+        error?.status === 413
+    ){
+
+        alert(
+            "فایل یا اطلاعات ارسال‌شده بیش از حد مجاز سرور است."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        error?.message ||
+        "ارسال پیام انجام نشد."
+    );
+
+}
+
+
+/* =====================================================
+   MESSAGE CONTAINER
+===================================================== */
+
+function createMessageContainer(
+    data,
+    mine
+){
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+
+    row.className =
+        "message-row "
+        +
+        (
+            mine
+            ?
+            "me"
+            :
+            "other"
+        );
+
+
+    row.dataset.messageId =
+        data.messageId;
+
+
+    row.dataset.senderId =
+        data.senderId;
+
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+
+    message.className =
+        "message";
+
+
+    if(data.replyTo){
+
+        message.appendChild(
+            createReplyPreview(
+                data.replyTo
+            )
+        );
+
+    }
+
+
+    const sender =
+        document.createElement(
+            "div"
+        );
+
+    sender.className =
+        "sender-name";
+
+    sender.textContent =
+        data.senderName ||
+        "کاربر";
+
+
+    message.appendChild(
+        sender
+    );
+
+
+    const menuButton =
+        document.createElement(
+            "button"
+        );
+
+    menuButton.className =
+        "message-menu-button";
+
+    menuButton.textContent =
+        "⋮";
+
+
+    const menu =
+        document.createElement(
+            "div"
+        );
+
+    menu.className =
+        "message-menu";
+
+
+    const replyButton =
+        document.createElement(
+            "button"
+        );
+
+    replyButton.className =
+        "message-action-button";
+
+    replyButton.textContent =
+        "↩️ پاسخ";
+
+
+    replyButton.addEventListener(
+        "click",
+        function(e){
+
+            e.stopPropagation();
+
+            startReply(
+                data
+            );
+
+            menu.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    menu.appendChild(
+        replyButton
+    );
+
+
+    if(
+        data.senderId ===
+        currentUserId
+    ){
+
+        const deleteButton =
+            document.createElement(
+                "button"
+            );
+
+        deleteButton.className =
+            "message-action-button delete-message-button";
+
+        deleteButton.textContent =
+            "🗑 حذف پیام";
+
+
+        deleteButton.addEventListener(
+            "click",
+            function(e){
+
+                e.stopPropagation();
+
+                deleteOwnMessage(
+                    row,
+                    data
+                );
+
+            }
+        );
+
+
+        menu.appendChild(
+            deleteButton
+        );
+
+    }
+
+
+    menuButton.addEventListener(
+        "click",
+        function(e){
+
+            e.stopPropagation();
+
+            closeAllMessageMenus();
+
+            menu.classList.toggle(
+                "active"
+            );
+
+        }
+    );
+
+
+    message.appendChild(
+        menuButton
+    );
+
+    message.appendChild(
+        menu
+    );
+
+
+    row.appendChild(
+        message
+    );
+
+
+    return {
+
+        row,
+        message
+
+    };
+
+}
+
+
+/* =====================================================
+   REPLY PREVIEW
+===================================================== */
+
+function createReplyPreview(
+    reply
+){
+
+    const box =
+        document.createElement(
+            "div"
+        );
+
+    box.className =
+        "reply-preview";
+
+
+    const name =
+        document.createElement(
+            "div"
+        );
+
+    name.className =
+        "reply-preview-name";
+
+    name.textContent =
+        "پاسخ به " +
+        (
+            reply.senderName ||
+            "کاربر"
+        );
+
+
+    const text =
+        document.createElement(
+            "div"
+        );
+
+    text.className =
+        "reply-preview-text";
+
+    text.textContent =
+        getReplyPreviewText(
+            reply
+        );
+
+
+    box.appendChild(
+        name
+    );
+
+    box.appendChild(
+        text
+    );
+
+
+    box.addEventListener(
+        "click",
+        function(){
+
+            scrollToMessage(
+                reply.messageId
+            );
+
+        }
+    );
+
+
+    return box;
+
+}
+
+
+function getReplyPreviewText(
+    data
+){
+
+    if(
+        data.preview
+    ){
+
+        return data.preview;
+
+    }
+
+
+    switch(data.type){
+
+        case "image":
+            return "📷 عکس";
+
+        case "video":
+            return "🎬 ویدیو";
+
+        case "audio":
+            return "🎙️ ویس";
+
+        case "file":
+            return (
+                "📄 " +
+                (
+                    data.fileName ||
+                    "فایل"
+                )
+            );
+
+        default:
+            return "پیام متنی";
+
+    }
+
+}
+
+
+/* =====================================================
+   START REPLY
+===================================================== */
+
+function startReply(
+    data
+){
+
+    currentReply = {
+
+        messageId:
+            data.messageId,
+
+        senderId:
+            data.senderId,
+
+        senderName:
+            data.senderName,
+
+        type:
+            data.type,
+
+        preview:
+            getMessagePreview(
+                data
+            )
+
+    };
+
+
+    replyBarTitle.textContent =
+        "ریپلای به " +
+        data.senderName;
+
+
+    replyBarText.textContent =
+        currentReply.preview;
+
+
+    replyBar.classList.add(
+        "active"
+    );
+
+
+    messageInput.focus();
+
+}
+
+
+function getMessagePreview(
+    data
+){
+
+    if(
+        data.type ===
+        "text"
+    ){
+
+        return (
+            data.text ||
+            "پیام متنی"
+        );
+
+    }
+
+
+    if(
+        data.type ===
+        "image"
+    ){
+
+        return "📷 عکس";
+
+    }
+
+
+    if(
+        data.type ===
+        "video"
+    ){
+
+        return "🎬 ویدیو";
+
+    }
+
+
+    if(
+        data.type ===
+        "audio"
+    ){
+
+        return "🎙️ ویس";
+
+    }
+
+
+    if(
+        data.type ===
+        "file"
+    ){
+
+        return (
+            "📄 " +
+            (
+                data.fileName ||
+                "فایل"
+            )
+        );
+
+    }
+
+
+    return "پیام";
+
+}
+
+
+cancelReply.addEventListener(
+    "click",
+    cancelReplyMode
+);
+
+
+function cancelReplyMode(){
+
+    currentReply =
+        null;
+
+    replyBar.classList.remove(
+        "active"
+    );
+
+}
+
+
+/* =====================================================
+   SCROLL TO MESSAGE
+===================================================== */
+
+function scrollToMessage(
+    messageId
+){
+
+    const row =
+        document.querySelector(
+            `[data-message-id="${CSS.escape(messageId)}"]`
+        );
+
+
+    if(!row){
+
+        return;
+
+    }
+
+
+    row.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+
+    const message =
+        row.querySelector(
+            ".message"
+        );
+
+
+    if(message){
+
+        message.classList.remove(
+            "highlight-message"
+        );
+
+
+        void message.offsetWidth;
+
+
+        message.classList.add(
+            "highlight-message"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+async function deleteOwnMessage(
+    row,
+    data
+){
+
+    if(
+        data.senderId !==
+        currentUserId
+    ){
+
+        alert(
+            "شما اجازه حذف این پیام را ندارید."
+        );
+
+        return;
+
+    }
+
+
+    const ok =
+        confirm(
+            "مطمئنی می‌خواهی پیام حذف شود؟"
+        );
+
+
+    if(!ok){
+
+        return;
+
+    }
+
+
+    try{
+
+        const result =
+            await apiRequest(
+                "/api/messages/" +
+                encodeURIComponent(
+                    data.messageId
+                ),
+                {
+
+                    method:"DELETE",
+
+                    body:
+                        JSON.stringify({
+
+                            senderId:
+                                currentUserId
+
+                        })
+
+                }
+            );
+
+
+        if(
+            result.success
+        ){
+
+            row.remove();
+
+            knownMessageIds.delete(
+                data.messageId
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        showServerError(
+            error
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   MENUS
+===================================================== */
+
+document.addEventListener(
+    "click",
+    function(){
+
+        closeAllMessageMenus();
+
+    }
+);
+
+
+function closeAllMessageMenus(){
+
+    document
+        .querySelectorAll(
+            ".message-menu.active"
+        )
+        .forEach(
+            menu =>
+            menu.classList.remove(
+                "active"
+            )
+        );
+
+}
+
+
+/* =====================================================
+   RECORD AUDIO
+===================================================== */
+
+recordButton.addEventListener(
+    "click",
+    toggleRecording
+);
+
+
+async function toggleRecording(){
+
+    if(isRecording){
+
+        stopRecording();
+
+        return;
+
+    }
+
+
+    try{
+
+        const stream =
+            await navigator
+                .mediaDevices
+                .getUserMedia({
+                    audio:true
+                });
+
+
+        audioChunks = [];
+
+
+        mediaRecorder =
+            new MediaRecorder(
+                stream
+            );
+
+
+        mediaRecorder.ondataavailable =
+            function(event){
+
+                if(
+                    event.data.size > 0
+                ){
+
+                    audioChunks.push(
+                        event.data
+                    );
+
+                }
+
+            };
+
+
+        mediaRecorder.onstop =
+            async function(){
+
+                const audioBlob =
+                    new Blob(
+                        audioChunks,
+                        {
+                            type:
+                                mediaRecorder.mimeType ||
+                                "audio/webm"
+                        }
+                    );
+
+
+                stream
+                    .getTracks()
+                    .forEach(
+                        track =>
+                        track.stop()
+                    );
+
+
+                if(
+                    audioBlob.size >
+                    MAX_FILE_BYTES
+                ){
+
+                    alert(
+                        "پیام صوتی بیش از حد مجاز شد."
+                    );
+
+                    return;
+
+                }
+
+
+                try{
+
+                    sendButton.disabled =
+                        true;
+
+                    recordButton.disabled =
+                        true;
+
+
+                    const base64 =
+                        await fileToBase64(
+                            new File(
+                                [audioBlob],
+                                "پیام-صوتی.webm",
+                                {
+                                    type:
+                                        audioBlob.type
+                                }
+                            )
+                        );
+
+
+                    const data = {
+
+                        messageId:
+                            createMessageId(),
+
+                        senderId:
+                            currentUserId,
+
+                        senderName:
+                            currentUserName,
+
+                        type:
+                            "audio",
+
+                        fileName:
+                            "پیام-صوتی.webm",
+
+                        fileSize:
+                            audioBlob.size,
+
+                        mimeType:
+                            audioBlob.type,
+
+                        fileData:
+                            base64,
+
+                        replyTo:
+                            currentReply
+
+                    };
+
+
+                    const result =
+                        await apiRequest(
+                            "/api/messages",
+                            {
+
+                                method:"POST",
+
+                                body:
+                                    JSON.stringify(
+                                        data
+                                    )
+
+                            }
+                        );
+
+
+                    if(
+                        result.success
+                    ){
+
+                        cancelReplyMode();
+
+                        await loadMessages();
+
+                        scrollMessages();
+
+                    }
+
+                }
+                catch(error){
+
+                    console.error(error);
+
+                    showServerError(
+                        error
+                    );
+
+                }
+                finally{
+
+                    sendButton.disabled =
+                        false;
+
+                    recordButton.disabled =
+                        false;
+
+                }
+
+            };
+
+
+        mediaRecorder.start();
+
+        isRecording =
+            true;
+
+
+        recordButton.classList.add(
+            "recording"
+        );
+
+        recordButton.textContent =
+            "⏹";
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "دسترسی به میکروفون داده نشد."
+        );
+
+    }
+
+}
+
+
+function stopRecording(){
+
+    if(
+        mediaRecorder &&
+        mediaRecorder.state !==
+        "inactive"
+    ){
+
+        mediaRecorder.stop();
+
+    }
+
+
+    isRecording =
+        false;
+
+
+    recordButton.classList.remove(
+        "recording"
+    );
+
+    recordButton.textContent =
+        "🎙️";
+
+}
+
+
+/* =====================================================
+   VIEWER
+===================================================== */
+
+function openImage(
+    url
+){
+
+    viewerContent.innerHTML =
+        "";
+
+
+    const img =
+        document.createElement(
+            "img"
+        );
+
+    img.src =
+        url;
+
+
+    viewerContent.appendChild(
+        img
+    );
+
+
+    mediaViewer.classList.add(
+        "active"
+    );
+
+}
+
+
+function openVideo(
+    url
+){
+
+    viewerContent.innerHTML =
+        "";
+
+
+    const video =
+        document.createElement(
+            "video"
+        );
+
+    video.src =
+        url;
+
+    video.controls =
+        true;
+
+    video.autoplay =
+        true;
+
+    video.playsInline =
+        true;
+
+
+    viewerContent.appendChild(
+        video
+    );
+
+
+    mediaViewer.classList.add(
+        "active"
+    );
+
+}
+
+
+closeViewer.addEventListener(
+    "click",
+    closeMediaViewer
+);
+
+
+mediaViewer.addEventListener(
+    "click",
+    function(e){
+
+        if(
+            e.target ===
+            mediaViewer
+        ){
+
+            closeMediaViewer();
+
+        }
+
+    }
+);
+
+
+function closeMediaViewer(){
+
+    mediaViewer.classList.remove(
+        "active"
+    );
+
+    viewerContent.innerHTML =
+        "";
+
+}
+
+
+/* =====================================================
+   ROOM
+===================================================== */
+
+roomName.addEventListener(
+    "click",
+    function(){
+
+        roomNameInput.value =
+            roomName.textContent.trim();
+
+        roomModal.classList.add(
+            "active"
+        );
+
+        roomNameInput.focus();
+
+    }
+);
+
+
+closeRoomModal.addEventListener(
+    "click",
+    function(){
+
+        roomModal.classList.remove(
+            "active"
+        );
+
+    }
+);
+
+
+saveRoomName.addEventListener(
+    "click",
+    async function(){
+
+        const newName =
+            roomNameInput.value.trim();
+
+
+        if(!newName){
+
+            alert(
+                "نام اتاق خالی است."
+            );
+
+            return;
+
+        }
+
+
+        try{
+
+            const result =
+                await apiRequest(
+                    "/api/room",
+                    {
+
+                        method:"POST",
+
+                        body:
+                            JSON.stringify({
+
+                                roomName:
+                                    newName
+
+                            })
+
+                    }
+                );
+
+
+            if(
+                result.success
+            ){
+
+                roomName.textContent =
+                    result.roomName;
+
+                roomModal.classList.remove(
+                    "active"
+                );
+
+            }
+
+        }
+        catch(error){
+
+            showServerError(
+                error
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   USER NAME
+===================================================== */
+
+userButton.addEventListener(
+    "click",
+    function(){
+
+        userNameInput.value =
+            currentUserName;
+
+        userModal.classList.add(
+            "active"
+        );
+
+        userNameInput.focus();
+
+    }
+);
+
+
+closeUserModal.addEventListener(
+    "click",
+    function(){
+
+        userModal.classList.remove(
+            "active"
+        );
+
+    }
+);
+
+
+saveUserName.addEventListener(
+    "click",
+    async function(){
+
+        const newName =
+            userNameInput.value.trim();
+
+
+        if(
+            newName.length < 2
+        ){
+
+            alert(
+                "نام باید حداقل ۲ حرف باشد."
+            );
+
+            return;
+
+        }
+
+
+        currentUserName =
+            newName;
+
+
+        localStorage.setItem(
+            "chat_user_name",
+            currentUserName
+        );
+
+
+        await registerOnline();
+
+
+        userModal.classList.remove(
+            "active"
+        );
+
+    }
+);
+
+
+/* =====================================================
+   TEXTAREA
+===================================================== */
+
+messageInput.addEventListener(
+    "input",
+    resizeTextarea
+);
+
+
+function resizeTextarea(){
+
+    messageInput.style.height =
+        "auto";
+
+
+    messageInput.style.height =
+        Math.min(
+            messageInput.scrollHeight,
+            130
+        )
+        +
+        "px";
+
+}
+
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+function scrollMessages(
+    smooth = true
+){
+
+    setTimeout(
+        function(){
+
+            messages.scrollTo({
+
+                top:
+                    messages.scrollHeight,
+
+                behavior:
+                    smooth
+                    ?
+                    "smooth"
+                    :
+                    "auto"
+
+            });
+
+        },
+        20
+    );
+
+}
+
+
+/* =====================================================
+   TIME
+===================================================== */
+
+function formatMessageTime(
+    timestamp
+){
+
+    try{
+
+        return new Date(
+            timestamp
+        ).toLocaleTimeString(
+            "fa-IR",
+            {
+                hour:"2-digit",
+                minute:"2-digit"
+            }
+        );
+
+    }
+    catch{
+
+        return "";
+
+    }
+
+}
+
+
+/* =====================================================
+   MESSAGE TYPE
+===================================================== */
+
+function getMessageType(
+    file
+){
+
+    if(
+        file.type.startsWith(
+            "image/"
+        )
+    ){
+
+        return "image";
+
+    }
+
+
+    if(
+        file.type.startsWith(
+            "video/"
+        )
+    ){
+
+        return "video";
+
+    }
+
+
+    if(
+        file.type.startsWith(
+            "audio/"
+        )
+    ){
+
+        return "audio";
+
+    }
+
+
+    return "file";
+
+}
+
+
+/* =====================================================
+   FILE TYPE
+===================================================== */
+
+function getFileType(
+    file
+){
+
+    if(
+        file.type.startsWith(
+            "image/"
+        )
+    ){
+
+        return "تصویر";
+
+    }
+
+
+    if(
+        file.type.startsWith(
+            "video/"
+        )
+    ){
+
+        return "ویدیو";
+
+    }
+
+
+    if(
+        file.type.startsWith(
+            "audio/"
+        )
+    ){
+
+        return "فایل صوتی";
+
+    }
+
+
+    return "فایل";
+
+}
+
+
+/* =====================================================
+   FILE SIZE
+===================================================== */
+
+function formatFileSize(
+    bytes
+){
+
+    if(bytes < 1024){
+
+        return bytes + " B";
+
+    }
+
+
+    if(
+        bytes <
+        1024 * 1024
+    ){
+
+        return (
+            bytes / 1024
+        ).toFixed(1)
+        +
+        " KB";
+
+    }
+
+
+    if(
+        bytes <
+        1024 * 1024 * 1024
+    ){
+
+        return (
+            bytes /
+            (1024 * 1024)
+        ).toFixed(2)
+        +
+        " MB";
+
+    }
+
+
+    return (
+        bytes /
+        (1024 * 1024 * 1024)
+    ).toFixed(2)
+    +
+    " GB";
+
+}
+
+
+/* =====================================================
+   DOWNLOAD
+===================================================== */
+
+function downloadFile(
+    url,
+    filename
+){
+
+    const a =
+        document.createElement(
+            "a"
+        );
+
+
+    a.href =
+        url;
+
+
+    a.download =
+        filename;
+
+
+    document.body.appendChild(
+        a
+    );
+
+
+    a.click();
+
+
+    a.remove();
+
+}
+
+
+/* =====================================================
+   ESCAPE
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(
+            e.key !== "Escape"
+        ){
+
+            return;
+
+        }
+
+
+        closeMediaViewer();
+
+        roomModal.classList.remove(
+            "active"
+        );
+
+        userModal.classList.remove(
+            "active"
+        );
+
+        closeAllMessageMenus();
+
+        cancelReplyMode();
+
+    }
+);
+
+
+/* =====================================================
+   MODAL ENTER
+===================================================== */
+
+roomNameInput.addEventListener(
+    "keydown",
+    function(e){
+
+        if(
+            e.key === "Enter"
+        ){
+
+            saveRoomName.click();
+
+        }
+
+    }
+);
+
+
+userNameInput.addEventListener(
+    "keydown",
+    function(e){
+
+        if(
+            e.key === "Enter"
+        ){
+
+            saveUserName.click();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   PAGE HIDE
+===================================================== */
+
+window.addEventListener(
+    "beforeunload",
+    function(){
+
+        if(pollTimer){
+
+            clearInterval(
+                pollTimer
+            );
+
+        }
+
+        if(onlineTimer){
+
+            clearInterval(
+                onlineTimer
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
